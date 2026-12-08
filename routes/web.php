@@ -1,41 +1,28 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use Illuminate\Support\Facades\Route;
 
+Route::get('/', [PageController::class, 'home']);
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/home', [PageController::class, 'home']);
 
-Route::get('/skibidi', function () {
-    return 'Welkom bij mijn skibidi Laravel-applicatie';
-});
+Route::get('/over-mij', [PageController::class, 'overMij']);
 
-Route::get('/welkom/{mateo}', function ($naam) {
-    return 'Welkom '.$naam;
-});
+Route::get('/skibidi', [PageController::class, 'skibidi']);
 
-Route::get('/over-mij', function () {
-    return view('over-mij');
-});
+Route::get('/welkom/{naam}', [PageController::class, 'welkom']);
 
-Route::get('/home', function () {
-    return view('homepagina');
-});
+Route::get('/profiel', [ProfileController::class, 'index']);
 
-Route::get('/profiel', function () {
-    return view('profiel', [
-        'naam' => 'Mateo',
-        'opleiding' => 'Software Developer',
-        'leerjaar' => 6,
-        'beschikbaar' => false,
-    ]);
-});
+Route::get('/projecten/create', [ProjectController::class, 'create']);
 
 Route::get('/projecten', [ProjectController::class, 'index']);
 
-Route::get(
-'/projecten/aanbevolen',
-[ProjectController::class, 'aanbevolen']
-);
+Route::get('/projecten/aanbevolen', [ProjectController::class, 'aanbevolen']);
+
+Route::post('/projecten', [ProjectController::class, 'store']);
+
+

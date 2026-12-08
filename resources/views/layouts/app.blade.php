@@ -12,6 +12,7 @@
 <a href="/home">Home</a>
 <a href="/profiel">Profiel</a>
 <a href="/projecten">Projecten</a>
+<a href="/projecten/create">Project toevoegen</a>
 </nav>
 </header>
  
